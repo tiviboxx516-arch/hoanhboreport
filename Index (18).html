@@ -1,0 +1,122 @@
+<!doctype html><html lang="vi"><head><base target="_top"><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4f2;--card:#fff;--ink:#102a29;--mute:#587270;--line:#cfdeda;--brand:#0b5d5a;--sun:#f2b705}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+header{background:var(--brand);color:#fff;padding:40px 16px 0;position:relative}
+.w{max-width:940px;margin:auto}
+h1{margin:0;font-size:clamp(2.2rem,8vw,4rem);font-weight:800;line-height:1.1}
+header p{max-width:34em}
+svg.hill{display:block;width:100%;height:56px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+button{cursor:pointer;font-weight:600}
+button.p,nav button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+button:disabled{opacity:.5}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{padding:0 16px 40px}.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;overflow-wrap:anywhere}
+label{display:block;font-weight:600;margin-top:14px}label input,label select,label textarea{display:block;width:100%;margin-top:4px;font-weight:400}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.n{font-size:2rem;font-weight:800;display:block}.m{color:var(--mute);font-size:.9rem}
+.bar{height:10px;background:var(--brand);border-radius:5px;min-width:2px}
+.code{font-size:1.8rem;font-weight:800;letter-spacing:.05em;background:#fff6d6;border:2px dashed var(--sun);border-radius:10px;padding:10px;text-align:center;user-select:all}
+#prev{max-width:100%;max-height:220px;border-radius:10px;margin-top:8px}[hidden]{display:none!important}
+
+body{font-size:17px}body.big{zoom:1.18}
+header{background:linear-gradient(160deg,#073f46,#0f766e)}
+button,input,textarea,select{min-height:48px;border-radius:12px}
+input,textarea,select{border:2px solid var(--line)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;padding:6px;border-radius:16px;border:1px solid var(--line);position:sticky;top:6px;z-index:2}
+nav button{border:0;padding:8px 4px}
+.box{border-radius:18px;padding:22px 18px}h2{margin:0 0 10px;font-size:1.2rem;line-height:1.4}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label.c{margin:0;position:relative}label.c input{position:absolute;opacity:0;width:1px;min-height:0}
+label.c span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:92px;padding:10px;text-align:center;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-size:.92rem;line-height:1.35}
+label.c b{font-size:1.9rem}
+label.c input:checked+span{border-color:var(--brand);background:#dcf1ec;box-shadow:inset 0 0 0 2px var(--brand)}
+label.c input:focus-visible+span{outline:3px solid var(--sun)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick button{min-height:88px;border:2px dashed var(--brand);background:#f3faf8}
+#go{width:100%;min-height:58px;font-size:1.15rem}
+#size{position:absolute;right:12px;top:10px;min-height:40px;padding:4px 12px;color:var(--ink)}
+</style></head><body>
+<header><button type="button" id="size" aria-pressed="false">Chữ to</button><div class="w"><br><h1>Hoành Bồ Report</h1><p>Phản ánh vấn đề trong phường: chụp ảnh, mô tả, rồi theo dõi kết quả bằng mã tra cứu.</p></div>
+<svg class="hill" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14L18 5L30 12L47 2L66 13L80 7L100 15V20H0Z" fill="#eef4f2"/></svg></header>
+<main class="w">
+<nav><button data-v="send" aria-pressed="true">📝 Gửi phản ánh</button><button data-v="find" aria-pressed="false">🔍 Tra cứu</button><button data-v="admin" aria-pressed="false">🔒 Quản trị</button></nav>
+
+<section id="send"><form id="f">
+<div class="box"><h2>1. Vấn đề thuộc lĩnh vực nào?</h2><div class="cats"><label class="c"><input type="radio" name="cat" value="Đường sá, giao thông" required><span><b aria-hidden="true">🛣️</b>Đường sá, giao thông</span></label><label class="c"><input type="radio" name="cat" value="Rác thải, môi trường" required><span><b aria-hidden="true">🗑️</b>Rác thải, môi trường</span></label><label class="c"><input type="radio" name="cat" value="Điện, chiếu sáng" required><span><b aria-hidden="true">💡</b>Điện, chiếu sáng</span></label><label class="c"><input type="radio" name="cat" value="Cấp thoát nước, ngập úng" required><span><b aria-hidden="true">💧</b>Cấp thoát nước, ngập úng</span></label><label class="c"><input type="radio" name="cat" value="An ninh trật tự" required><span><b aria-hidden="true">🛡️</b>An ninh trật tự</span></label><label class="c"><input type="radio" name="cat" value="Thủ tục hành chính" required><span><b aria-hidden="true">📄</b>Thủ tục hành chính</span></label><label class="c"><input type="radio" name="cat" value="Khác" required><span><b aria-hidden="true">💬</b>Khác</span></label></div></div>
+<div class="box"><h2>2. Chụp ảnh hiện trường (nếu có)</h2>
+<div class="pick" id="pick"><button type="button" data-f="cam">📷<br>Chụp ảnh</button><button type="button" data-f="lib">🖼️<br>Chọn ảnh có sẵn</button></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="lib" accept="image/*" hidden>
+<img id="prev" alt="Ảnh đã chọn" hidden><p><button type="button" id="del" hidden>Xóa ảnh</button></p></div>
+<div class="box"><h2>3. Chuyện gì đang xảy ra?</h2>
+<label>Tóm tắt ngắn<input name="title" required maxlength="120" placeholder="VD: Đèn đường bị hỏng"></label>
+<label>Ở đâu?<input name="place" required maxlength="150" placeholder="Khu phố, đường, gần nơi nào"></label>
+<label>Kể rõ hơn<textarea name="desc" rows="4" required maxlength="1500" placeholder="Bị từ khi nào, ảnh hưởng ra sao"></textarea></label></div>
+<div class="box"><h2>4. Liên hệ (không bắt buộc)</h2>
+<div class="g"><label>Họ tên<input name="name" maxlength="60"></label><label>Số điện thoại<input name="phone" type="tel" maxlength="20"></label></div>
+<p class="m">Thông tin được gửi đến người quản lý trang. Việc khẩn cấp hãy gọi 113, 114 hoặc 115.</p>
+<button class="p" id="go">Gửi phản ánh</button><div id="msg" role="status"></div></div></form></section>
+
+<section id="find" hidden><form class="box" id="s"><label>Mã tra cứu<input id="q" required placeholder="HB-XXXXXXXX"></label><p><button class="p">Tra cứu</button></p></form><div id="res"></div></section>
+
+<section id="admin" hidden>
+<form class="box" id="login"><label>Mật khẩu quản trị<input type="password" id="pw" required></label><p><button class="p">Đăng nhập</button></p><p id="err" role="alert"></p></form>
+<div id="dash" hidden><p><a id="link" target="_blank">Mở Google Sheet</a></p><div class="g" id="stats"></div><div class="box" id="chart"></div>
+<div class="g"><select id="fc" aria-label="Lọc lĩnh vực"></select><select id="fs" aria-label="Lọc trạng thái"></select></div><p></p><div id="list"></div></div></section>
+</main>
+<p class="m w" style="text-align:center;padding:16px">Trang cộng đồng, không phải cổng thông tin chính thức của UBND phường Hoành Bồ.</p>
+<script>
+const $=i=>document.getElementById(i);
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const run=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>document.querySelectorAll('nav button').forEach(x=>{x.setAttribute('aria-pressed',x===b);$(x.dataset.v).hidden=x!==b}));
+let image='',pass='',data;
+function clearImg(){image='';$('prev').hidden=$('del').hidden=true;$('cam').value=$('lib').value=''}
+document.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>$(b.dataset.f).click());
+$('del').onclick=clearImg;
+$('size').onclick=()=>$('size').setAttribute('aria-pressed',document.body.classList.toggle('big'));
+$('cam').onchange=$('lib').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  clearImg();$('go').disabled=true;
+  const im=new Image();
+  im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    const u=c.toDataURL('image/jpeg',.75);image=u.split(',')[1];$('prev').src=u;$('prev').hidden=$('del').hidden=false;$('go').disabled=false};
+  im.onerror=()=>{$('msg').textContent='Không đọc được ảnh này, hãy chọn ảnh khác.';$('go').disabled=false};
+  im.src=URL.createObjectURL(file);
+};
+$('f').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('msg').textContent='Đang gửi…';
+  try{const code=await run('submit',{...Object.fromEntries(new FormData($('f'))),image});
+    $('f').reset();clearImg();
+    $('msg').replaceChildren(el('p','Đã gửi. Hãy lưu lại mã tra cứu:'),el('div',code,'code'),el('p','Chụp màn hình để giữ mã này.','m'));
+  }catch(x){$('msg').textContent='Chưa gửi được: '+x.message}
+  $('go').disabled=false};
+$('s').onsubmit=async e=>{e.preventDefault();$('res').textContent='Đang tìm…';
+  try{const r=await run('lookup',$('q').value);
+    if(!r){$('res').textContent='Không tìm thấy mã này. Hãy kiểm tra lại.';return}
+    const b=el('div',null,'box');b.append(el('h2',r.status),el('p',r.title),el('p',r.cat+'. Gửi: '+r.created+'. Cập nhật: '+r.updated,'m'),el('p',r.reply?'Phản hồi: '+r.reply:'Chưa có phản hồi.'));$('res').replaceChildren(b);
+  }catch(x){$('res').textContent=x.message}};
+const fill=(s,all,list)=>s.replaceChildren(new Option(all,''),...list.map(v=>new Option(v,v)));
+async function load(){
+  data=await run('adminData',pass);$('login').hidden=true;$('dash').hidden=false;$('link').href=data.sheet;
+  const keepC=$('fc').value,keepS=$('fs').value,cats=[...new Set(data.items.map(i=>i.cat))];
+  fill($('fc'),'Tất cả lĩnh vực',cats);fill($('fs'),'Tất cả trạng thái',data.states);$('fc').value=keepC;$('fs').value=keepS;
+  const count=(k,v)=>data.items.filter(i=>i[k]===v).length;
+  $('stats').replaceChildren(...[['Tổng phản ánh',data.items.length],...data.states.map(s=>[s,count('status',s)])].map(([t,n])=>{const b=el('div',null,'box');b.append(el('span',n,'n'),el('span',t,'m'));return b}));
+  $('chart').replaceChildren(el('strong','Theo lĩnh vực'),...cats.flatMap(c=>{const bar=el('div',null,'bar');bar.style.width=count('cat',c)/data.items.length*100+'%';return[el('div',c+': '+count('cat',c),'m'),bar]}));
+  show();
+}
+function show(){
+  $('list').replaceChildren(...data.items.filter(i=>(!$('fc').value||i.cat===$('fc').value)&&(!$('fs').value||i.status===$('fs').value)).map(i=>{
+    const b=el('div',null,'box'),st=el('select'),rp=el('textarea'),save=el('button','Lưu','p');
+    data.states.forEach(s=>st.add(new Option(s,s)));st.value=i.status;rp.value=i.reply;rp.placeholder='Phản hồi cho người dân';rp.style.width='100%';
+    b.append(el('strong',i.code+': '+i.title),el('p',i.desc),el('p',[i.cat,i.place,i.created,i.name,i.phone].filter(Boolean).join(', '),'m'));
+    if(/^https:/.test(i.image)){const a=el('a','Xem ảnh');a.href=i.image;a.target='_blank';b.append(a,el('br'))}
+    b.append(st,rp,save);
+    save.onclick=async()=>{save.disabled=true;try{await run('adminUpdate',pass,i.code,st.value,rp.value);await load()}catch(x){save.disabled=false;b.append(el('p',x.message))}};
+    return b}));
+}
+$('fc').onchange=$('fs').onchange=show;
+$('login').onsubmit=async e=>{e.preventDefault();pass=$('pw').value;$('err').textContent='Đang tải…';try{await load()}catch(x){$('err').textContent=x.message}};
+</script></body></html>
